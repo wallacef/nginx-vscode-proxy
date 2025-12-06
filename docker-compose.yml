@@ -1,0 +1,29 @@
+services:
+  vscode:
+    image: codercom/code-server:latest
+    container_name: vscode
+    command: code-server /home/coder/workspace --bind-addr 0.0.0.0:8888 --auth none
+    volumes:
+      - ./workspace:/home/coder/workspace
+    expose:
+      - "8888"
+    ports:
+      - "8888:8888"
+    networks:
+      - vscode-net
+
+  nginx:
+    image: nginx:latest
+    container_name: nginx
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - vscode
+    networks:
+      - vscode-net
+
+networks:
+  vscode-net:
+    driver: bridge

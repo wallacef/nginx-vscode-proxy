@@ -1,0 +1,20 @@
+body, html {
+    font-family: "Geist", sans-serif;
+    margin: 0;
+    padding: 0;
+    height: 100%;
+
+    display: flex;
+    justify-content: column;
+
+    span {
+        margin: 1rem;
+        font-weight: bold;
+    }
+}
+iframe {
+    width: 80vw;
+    height: 80vh;
+    border: 1px;
+    margin: 1rem;
+}
